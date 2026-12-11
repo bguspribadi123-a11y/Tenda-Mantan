@@ -91,6 +91,48 @@ header {
     white-space: nowrap;
 }
 
+/* PILIHAN UKURAN PRODUK (SEPATU) */
+.ukuran-box {
+    margin: 8px 0 6px;
+}
+
+.ukuran-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 5px;
+}
+
+.ukuran-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.ukuran-btn {
+    width: auto !important;
+    min-width: 36px;
+    padding: 5px 9px;
+    font-size: 12px;
+    background: #f8fafc;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+.ukuran-btn:hover:not(:disabled) {
+    background: #ecfdf5;
+    border-color: #059669;
+    color: #065f46;
+}
+
+.ukuran-btn.aktif {
+    background: #059669;
+    color: #ffffff;
+    border-color: #059669;
+}
+
 .status-akun.member-aktif {
     background: #d1fae5;
     color: #065f46;
