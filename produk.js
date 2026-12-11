@@ -33,6 +33,7 @@ window.DATA_PRODUK = [
         spesifikasi: 'Ergonomis • Include Raincover',
         harga: 25000,
         stok: 6,
+        ukuran: ['39', '40', '41', '42', '43'],
         gambar: 'car.jpeg'
     },
     {
