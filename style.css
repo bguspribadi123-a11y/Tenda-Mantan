@@ -1,0 +1,506 @@
+:root {
+    font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+    color: #064e3b;
+    background-color: #f4f7f5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    line-height: 1.5;
+    background-color: #f4f7f5;
+    color: #1e293b;
+}
+
+.hide {
+    display: none !important;
+}
+
+.container {
+    width: min(1140px, 94%);
+    margin: 0 auto;
+}
+
+header {
+    background: linear-gradient(135deg, #065f46, #047857);
+    color: white;
+    padding: 16px 0;
+    box-shadow: 0 2px 10px rgba(6, 78, 59, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.brand-wrap strong {
+    font-size: 18px;
+    letter-spacing: 0.3px;
+    display: block;
+}
+
+.brand-wrap span {
+    font-size: 12px;
+    color: #a7f3d0;
+}
+
+.topnav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.topnav a {
+    color: #ecfdf5;
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 7px;
+    transition: background-color 0.2s;
+}
+
+.topnav a:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+.status-akun {
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    padding: 5px 10px;
+    border-radius: 999px;
+}
+
+.status-akun.member-aktif {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.nav-btn {
+    padding: 6px 12px;
+    font-size: 12.5px;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #065f46;
+}
+
+.nav-btn:hover:not(:disabled) {
+    background: #ecfdf5;
+}
+
+.nav-btn.logout-btn {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+.nav-btn.logout-btn:hover:not(:disabled) {
+    background: #fee2e2;
+}
+
+h1 {
+    margin: 26px 0 4px;
+    font-size: 26px;
+    color: #064e3b;
+}
+
+.pengantar {
+    color: #475569;
+    margin-top: 0;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    gap: 22px;
+    align-items: start;
+}
+
+.panel {
+    background: #ffffff;
+    padding: 22px;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+}
+
+h2 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 20px;
+    color: #065f46;
+}
+
+.filter {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 18px;
+    margin-bottom: 18px;
+}
+
+.filter label {
+    display: block;
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 5px;
+    color: #334155;
+}
+
+input, select {
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 14px;
+    background-color: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #059669;
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+}
+
+input.input-error {
+    border-color: #dc2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+.produk-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.produk {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 14px;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.produk:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(6, 95, 70, 0.1);
+}
+
+.gambar-produk {
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+    border-radius: 10px;
+    background-color: #f1f5f9;
+    margin-bottom: 10px;
+}
+
+.produk h3 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    color: #0f172a;
+}
+
+.produk p {
+    color: #64748b;
+    margin: 3px 0;
+    font-size: 12.5px;
+}
+
+.produk .harga {
+    color: #047857;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 8px 0 10px;
+}
+
+button {
+    background: #059669;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    padding: 10px 14px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button:hover:not(:disabled) {
+    background: #047857;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+button.sekunder {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+    margin-top: 8px;
+}
+
+button.sekunder:hover:not(:disabled) {
+    background: #d1fae5;
+}
+
+button.kecil-btn {
+    padding: 6px 12px;
+    font-size: 12.5px;
+    margin-top: 0;
+}
+
+.produk button, .ringkasan button {
+    width: 100%;
+}
+
+.item {
+    padding: 11px 0;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.item strong {
+    font-size: 14px;
+    color: #0f172a;
+}
+
+.item small {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 2px;
+}
+
+.qty {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.qty button {
+    width: auto;
+    padding: 4px 10px;
+    font-size: 14px;
+}
+
+.qty span {
+    font-weight: 700;
+    min-width: 18px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.ringkasan {
+    margin-top: 16px;
+}
+
+.jadwal-box {
+    background: #f8fafc;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 12px;
+}
+
+.jadwal-box label {
+    margin-top: 0 !important;
+}
+
+.ringkasan p {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0;
+    font-size: 14px;
+    color: #334155;
+}
+
+.ringkasan .member-row {
+    color: #047857;
+    font-weight: 600;
+}
+
+.ringkasan label {
+    display: block;
+    margin: 12px 0 5px;
+    font-weight: 600;
+    font-size: 13px;
+    color: #334155;
+}
+
+.ringkasan .total {
+    padding-top: 12px;
+    margin-top: 12px;
+    border-top: 2px dashed #cbd5e1;
+    font-size: 18px;
+    color: #064e3b;
+}
+
+.pesan {
+    padding: 11px 14px;
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+    border-radius: 9px;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.pesan.error {
+    background: #fef2f2;
+    color: #b91c1c;
+    border-color: #fecaca;
+}
+
+.pesan.ok {
+    background: #ecfdf5;
+    color: #065f46;
+    border-color: #6ee7b7;
+}
+
+/* AUTH / LOGIN & DAFTAR MEMBER */
+.auth-box {
+    margin-bottom: 22px;
+    border-left: 5px solid #059669;
+}
+
+.auth-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.auth-sub {
+    margin: 0;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.daftar-member-panel {
+    margin-top: 22px;
+}
+
+.member-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.4fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.member-info p {
+    color: #475569;
+    font-size: 14px;
+    margin-top: 0;
+}
+
+.akun-aktif-card {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.akun-aktif-card p {
+    margin: 4px 0 0;
+    color: #047857;
+}
+
+.member-form, .auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 16px;
+}
+
+.member-form label, .auth-form label {
+    display: block;
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 5px;
+    color: #334155;
+}
+
+.form-feedback {
+    margin: 2px 0;
+    font-size: 13px;
+    min-height: 18px;
+}
+
+.form-feedback.error {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+.form-feedback.ok {
+    color: #047857;
+    font-weight: 600;
+}
+
+footer {
+    padding: 26px 0 34px;
+    color: #64748b;
+    font-size: 12.5px;
+    text-align: left;
+}
+
+footer div + div {
+    margin-top: 3px;
+}
+
+@media (max-width: 760px) {
+    .layout, .member-layout, .form-grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .produk-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filter {
+        grid-template-columns: 1fr;
+    }
+
+    .header .container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

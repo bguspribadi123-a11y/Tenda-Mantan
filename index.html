@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tenda Mantan Outdoor Rent - Sistem Sewa & Kasir</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="produk.js" defer></script>
+    <script src="apps.js" defer></script>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="brand-wrap">
+                <strong>Tenda Mantan Outdoor Rent</strong>
+                <span>Sewa Alat Camping Cepat & Aman</span>
+            </div>
+
+            <nav class="topnav" aria-label="Navigasi Utama">
+                <a href="#bagian-katalog">Katalog</a>
+                <a href="#bagian-member">Member</a>
+                <a href="#bagian-keranjang">Keranjang (<span id="badgeKeranjang">0</span>)</a>
+                <span id="statusAkun" class="status-akun">Tamu</span>
+                <button type="button" id="btnBukaLogin" class="nav-btn">Masuk</button>
+                <button type="button" id="btnLogout" class="nav-btn logout-btn hide">Keluar</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1>Sistem Penyewaan Alat Camping</h1>
+        <p class="pengantar">
+            Pilih perlengkapan pendakian yang ingin disewa, daftar atau masuk akun member untuk diskon otomatis 5%, atur durasi hari & jumlah unit, lalu selesaikan pembayaran.
+        </p>
+
+        <p id="pesan" class="pesan" role="status" aria-live="polite"></p>
+
+        <!-- PANEL LOGIN MEMBER (MUNCUL SAAT TOMBOL MASUK DIKLIK) -->
+        <section id="panelLogin" class="panel auth-box hide" aria-labelledby="judulLogin">
+            <div class="auth-header">
+                <div>
+                    <h2 id="judulLogin">Masuk Akun Member</h2>
+                    <p class="auth-sub">Gunakan email dan password akun yang sudah terdaftar untuk mengaktifkan status member & diskon otomatis 5%.</p>
+                </div>
+                <button type="button" id="btnTutupLogin" class="sekunder kecil-btn">Tutup</button>
+            </div>
+
+            <form id="formLogin" class="auth-form" novalidate>
+                <div class="form-grid-2">
+                    <div>
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" placeholder="bagus.outdoor@gmail.com" required>
+                    </div>
+                    <div>
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="Masukkan password" required>
+                    </div>
+                </div>
+                <p id="pesanLogin" class="form-feedback" aria-live="polite"></p>
+                <div class="auth-actions">
+                    <button type="submit" id="btnSubmitLogin">Masuk Sekarang</button>
+                </div>
+            </form>
+        </section>
+
+        <div class="layout">
+            <!-- PANEL KIRI: DAFTAR KATALOG ALAT -->
+            <section id="bagian-katalog" class="panel" aria-labelledby="judulProduk">
+                <h2 id="judulProduk">Katalog Alat Camping</h2>
+
+                <div class="filter">
+                    <div>
+                        <label for="cari">Cari Alat</label>
+                        <input id="cari" type="search" placeholder="Cari tenda, kompor, sleeping bag...">
+                    </div>
+
+                    <div>
+                        <label for="kategori">Kategori</label>
+                        <select id="kategori">
+                            <option value="semua">Semua Kategori</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="daftarProduk" class="produk-grid"></div>
+            </section>
+
+            <!-- PANEL KANAN: KERANJANG & CHECKOUT -->
+            <aside id="bagian-keranjang" class="panel" aria-labelledby="judulKeranjang">
+                <h2 id="judulKeranjang">Keranjang Sewa</h2>
+
+                <div id="daftarKeranjang"></div>
+
+                <div class="ringkasan">
+                    <div class="jadwal-box">
+                        <label for="durasiHari">Durasi Sewa (Hari)</label>
+                        <input type="number" id="durasiHari" min="1" max="30" value="1">
+                    </div>
+
+                    <p>
+                        Total Unit Disewa
+                        <strong id="jumlahBarang">0</strong>
+                    </p>
+
+                    <p>
+                        Tarif per Hari
+                        <strong id="tarifHarian">Rp0</strong>
+                    </p>
+
+                    <p>
+                        Subtotal (<span id="labelDurasi">1</span> Hari)
+                        <strong id="subtotal">Rp0</strong>
+                    </p>
+
+                    <label for="diskon">Diskon Promo Manual (%)</label>
+                    <input type="number" id="diskon" min="0" max="50" value="0">
+
+                    <p id="barisDiskonMember" class="member-row hide">
+                        Diskon Member Aktif (5%)
+                        <strong id="potonganMember">Rp0</strong>
+                    </p>
+
+                    <p>
+                        Total Potongan Diskon
+                        <strong id="potongan">Rp0</strong>
+                    </p>
+
+                    <p class="total">
+                        Total Bayar
+                        <strong id="total">Rp0</strong>
+                    </p>
+
+                    <label for="metodeBayar">Metode Pembayaran</label>
+                    <select id="metodeBayar">
+                        <option value="QRIS / E-Wallet">QRIS / E-Wallet (GoPay, OVO, DANA)</option>
+                        <option value="Transfer Bank">Transfer Bank (BCA / Mandiri)</option>
+                        <option value="Tunai di Toko">Tunai / Cash di Basecamp</option>
+                    </select>
+
+                    <label for="bayar">Uang Pembayaran (Rp)</label>
+                    <input type="number" id="bayar" min="0" placeholder="Contoh: 150000">
+
+                    <p>
+                        Kembalian
+                        <strong id="kembalian">Rp0</strong>
+                    </p>
+
+                    <button id="prosesBayar" type="button">Proses Sewa / Bayar sekarang</button>
+                    <button id="kosongkan" class="sekunder" type="button">Kosongkan keranjang</button>
+                </div>
+            </aside>
+        </div>
+
+        <!-- BAGIAN BAWAH: DAFTAR MEMBER / REGISTRASI AKUN -->
+        <section id="bagian-member" class="panel daftar-member-panel" aria-labelledby="judulMember">
+            <div class="member-layout">
+                <div class="member-info">
+                    <h2 id="judulMember">Daftar member</h2>
+                    <p>
+                        Member mendapat diskon tambahan 5% yang otomatis berlaku di keranjang.
+                    </p>
+                    <div id="infoAkunAktif" class="akun-aktif-card hide">
+                        <strong>Status: Member Aktif</strong>
+                        <p id="detailMemberAktif"></p>
+                    </div>
+                </div>
+
+                <form id="formRegistrasi" class="member-form" novalidate>
+                    <div class="form-grid-2">
+                        <div>
+                            <label for="regNama">Nama lengkap</label>
+                            <input type="text" id="regNama" placeholder="Nama Lengkap" required>
+                        </div>
+
+                        <div>
+                            <label for="regEmail">Email</label>
+                            <input type="email" id="regEmail" placeholder="Email anda" required>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div>
+                            <label for="regPassword">Password</label>
+                            <input type="password" id="regPassword" placeholder="Minimal 6 karakter" required>
+                        </div>
+
+                        <div>
+                            <label for="regKonfirmasi">Konfirmasi password</label>
+                            <input type="password" id="regKonfirmasi" placeholder="Ulangi password" required>
+                        </div>
+                    </div>
+
+                    <p id="pesanRegistrasi" class="form-feedback" aria-live="polite"></p>
+
+                    <button type="submit" id="btnDaftarSekarang">Daftar sekarang</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="container">
+        <div>Simulasi pembelajaran, bukan toko online sesungguhnya.</div>
+        <div>Tenda Mantan Outdoor Rent — Perlengkapan Gunung &amp; Camping Terpercaya</div>
+    </footer>
+</body>
+</html>
